@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sacrament Meetings
 
-## Getting Started
+A Week 02 WDD 430 assignment project built with Next.js App Router, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Overview
+
+Sacrament Meetings is a planner for ward and branch leaders to review sacrament meeting programs. It includes typed meeting data, reusable components, nested routes, API route handlers, a current Sunday redirect, and a printable meeting detail view.
+
+## Routes
+
+- `/` - Landing page
+- `/meetings` - List of all meeting records
+- `/meetings/current` - Redirects to the current Sunday meeting record
+- `/meetings/[id]` - Detailed agenda view with print support
+- `/api/meetings` - JSON API for all meetings
+- `/api/meetings?date=2026-05-03` - JSON API filtered by date
+- `/api/meetings/[id]` - JSON API for one meeting, with 400 and 404 handling
+
+## Key Files
+
+- `lib/types.ts` - TypeScript meeting interfaces
+- `lib/meetings-db.ts` - Temporary in-memory meeting data and query helpers
+- `components/Header.tsx` - Ward name and current date
+- `components/NavLinks.tsx` - Active-link client navigation
+- `components/MeetingCard.tsx` - Summary card for meeting list
+- `components/MeetingDetail.tsx` - Full meeting agenda view
+- `components/PrintButton.tsx` - Client print action
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Validation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project should be reviewed from the `peer-code-review` branch Pull Request and the Vercel preview deployment for that branch.
