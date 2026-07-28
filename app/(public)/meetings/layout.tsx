@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 export default function MeetingsLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +10,9 @@ export default function MeetingsLayout({ children }: { children: React.ReactNode
           </Link>
           <Link href="/meetings/current" className="rounded-full bg-white px-4 py-2 text-emerald-900 shadow-sm hover:bg-emerald-100">
             Current Sunday
+          </Link>
+          <Link href="/meetings/new" className="rounded-full bg-emerald-700 px-4 py-2 text-white shadow-sm hover:bg-emerald-800">
+            Admin: New Meeting
           </Link>
         </nav>
       </div>
