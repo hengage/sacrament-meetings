@@ -202,7 +202,7 @@ export async function addMeeting(
       ${data.meetingType},
       ${data.presiding},
       ${data.conducting},
-      ${JSON.stringify(data.announcements ?? [])}::jsonb,
+      ${data.announcements ?? []},
       ${JSON.stringify(data.openingHymn)}::jsonb,
       ${data.openingPrayer},
       ${JSON.stringify(data.wardBusiness)}::jsonb,
@@ -243,7 +243,7 @@ export async function updateMeeting(
       meeting_type = ${updates.meetingType},
       presiding = ${updates.presiding},
       conducting = ${updates.conducting},
-      announcements = ${JSON.stringify(updates.announcements ?? [])}::jsonb,
+      announcements = ${updates.announcements ?? []},
       opening_hymn = ${JSON.stringify(updates.openingHymn)}::jsonb,
       opening_prayer = ${updates.openingPrayer},
       ward_business = ${JSON.stringify(updates.wardBusiness)}::jsonb,
@@ -283,3 +283,4 @@ export async function deleteMeeting(id: number): Promise<boolean> {
 
   return rows.length > 0;
 }
+
