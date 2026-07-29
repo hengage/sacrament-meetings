@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { deleteMeeting } from "@/lib/actions";
 import type { SacramentMeeting } from "@/lib/types";
 
 interface MeetingCardProps {
@@ -20,6 +21,8 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
     year: "numeric",
   });
 
+  const deleteMeetingWithId = deleteMeeting.bind(null, meeting.id);
+
   return (
     <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">
@@ -36,12 +39,29 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
           <dd>{meeting.conducting}</dd>
         </div>
       </dl>
-      <Link
-        href={`/meetings/${meeting.id}`}
-        className="mt-6 inline-flex w-fit rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-      >
-        View agenda
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href={`/meetings/${meeting.id}`}
+          className="inline-flex rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+        >
+          View agenda
+        </Link>
+        <Link
+          href={`/meetings/${meeting.id}/edit`}
+          className="inline-flex rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-800 hover:border-emerald-700 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+        >
+          Edit
+        </Link>
+        <form action={deleteMeetingWithId}>
+          <button
+            type="submit"
+            aria-label={`Delete meeting for ${date}`}
+            className="rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 hover:border-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2"
+          >
+            Delete
+          </button>
+        </form>
+      </div>
     </article>
   );
 }
