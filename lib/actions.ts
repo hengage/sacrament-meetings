@@ -8,34 +8,8 @@ import {
   deleteMeeting as deleteMeetingRecord,
   updateMeeting as updateMeetingRecord,
 } from "@/lib/meetings-db";
+import type { MeetingFormState } from "@/lib/meeting-form-state";
 import type { SacramentMeeting } from "@/lib/types";
-
-export type MeetingFormState = {
-  message: string;
-  errors: Partial<Record<MeetingFormField, string[]>>;
-};
-
-type MeetingFormField =
-  | "date"
-  | "meetingType"
-  | "presiding"
-  | "conducting"
-  | "announcements"
-  | "openingHymnNumber"
-  | "openingHymnTitle"
-  | "openingPrayer"
-  | "wardBusiness"
-  | "sacramentHymnNumber"
-  | "sacramentHymnTitle"
-  | "speakers"
-  | "closingHymnNumber"
-  | "closingHymnTitle"
-  | "closingPrayer";
-
-export const initialMeetingFormState: MeetingFormState = {
-  message: "",
-  errors: {},
-};
 
 const MeetingFormSchema = z.object({
   date: z.string().min(1, "Choose a meeting date."),
