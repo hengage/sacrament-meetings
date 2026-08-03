@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { auth } from "@/auth";
 import {
   addMeeting,
   deleteMeeting as deleteMeetingRecord,
@@ -10,6 +11,16 @@ import {
 } from "@/lib/meetings-db";
 import type { MeetingFormState } from "@/lib/meeting-form-state";
 import type { SacramentMeeting } from "@/lib/types";
+
+async function requireLeaderSession() {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("Not authenticated");
+  }
+
+  return session;
+}
 
 const MeetingFormSchema = z.object({
   date: z.string().min(1, "Choose a meeting date."),
@@ -122,6 +133,8 @@ export async function createMeeting(
   _prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  await requireLeaderSession();
+
   const validatedMeeting = validateMeetingForm(formData);
 
   if ("errors" in validatedMeeting) {
@@ -144,6 +157,8 @@ export async function updateMeeting(
   _prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  await requireLeaderSession();
+
   const validatedMeeting = validateMeetingForm(formData);
 
   if ("errors" in validatedMeeting) {
@@ -170,6 +185,8 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(id: number): Promise<void> {
+  await requireLeaderSession();
+
   try {
     await deleteMeetingRecord(id);
   } catch (error) {
