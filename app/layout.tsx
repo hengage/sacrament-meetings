@@ -16,8 +16,22 @@ const bodyFont = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan, review, and print sacrament meeting programs.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://sacrament-meetings-pink.vercel.app",
+  ),
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description:
+    "Plan, review, and print Cedar Hills Ward sacrament meeting programs.",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "A bishopric planning workspace for sacrament meeting schedules, hymns, speakers, and ward business.",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({

@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import MeetingForm from "@/components/MeetingForm";
 import { createMeeting } from "@/lib/actions";
+
+export const metadata: Metadata = {
+  title: "Create Meeting",
+  description:
+    "Protected bishopric form for creating a sacrament meeting plan with hymns, prayers, speakers, and ward business.",
+};
 
 export default function NewMeetingPage() {
   return (
